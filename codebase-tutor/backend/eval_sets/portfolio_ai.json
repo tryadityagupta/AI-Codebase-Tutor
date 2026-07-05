@@ -1,0 +1,62 @@
+[
+    {
+        "question": "What similarity search does the vector store use and where is it called?",
+        "expected_refs": [
+            "backend/main.py:101-141"
+        ],
+        "reference_answer": "The chat endpoint calls asimilarity_search on the FAISS vector store (LangChain's async variant of similarity_search, which defaults to L2 distance) to retrieve the top-k chunks."
+    },
+    {
+        "question": "How are documents chunked before they are embedded?",
+        "expected_refs": [
+            "backend/rag.py:18-61"
+        ],
+        "reference_answer": "Documents are split with RecursiveCharacterTextSplitter (chunk size ~500, overlap ~50) inside the vector-store build step."
+    },
+    {
+        "question": "Which embedding model does this project use?",
+        "expected_refs": [
+            "backend/rag.py:64-75"
+        ],
+        "reference_answer": "OpenAI text-embedding-3-small, applied to each chunk when building the FAISS store."
+    },
+    {
+        "question": "What breaks if I change how the vector store is loaded?",
+        "expected_refs": [
+            "backend/rag.py:64-75",
+            "backend/main.py:15-21"
+        ],
+        "reference_answer": "load_vector_store is called by the FastAPI lifespan handler at startup, so changing its contract affects app startup."
+    },
+    {
+        "question": "How is the prompt for the LLM assembled from retrieved context?",
+        "expected_refs": [
+            "backend/main.py:86-97",
+            "backend/main.py:101-141"
+        ],
+        "reference_answer": "The chat handler joins the retrieved chunk page_content into a context string and passes it to build_prompt, which composes the final LLM prompt."
+    },
+    {
+        "question": "Why was the local embedding model replaced with OpenAI?",
+        "expected_refs": [
+            "commit 3bc14b3",
+            "README.md"
+        ],
+        "reference_answer": "The project moved off sentence-transformers/all-MiniLM (a ~400MB local model with heavy deps) to OpenAI embeddings to shrink the deployment footprint; the huggingface import was removed."
+    },
+    {
+        "question": "How does the chat endpoint stream responses to the client?",
+        "expected_refs": [
+            "backend/main.py:101-141"
+        ],
+        "reference_answer": "The endpoint uses FastAPI StreamingResponse with AsyncOpenAI, yielding tokens as they are generated for a lower perceived latency."
+    },
+    {
+        "question": "Where is the FastAPI application defined and what are its routes?",
+        "expected_refs": [
+            "backend/main.py:101-141",
+            "backend/main.py:45-46"
+        ],
+        "reference_answer": "The FastAPI app is defined in backend/main.py, exposing a health route and a chat route."
+    }
+]

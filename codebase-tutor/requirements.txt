@@ -1,0 +1,15 @@
+# Core analysis runs on the standard library only (+ Pillow for slides).
+# The LLM-powered features need the rest.
+openai>=1.40
+faiss-cpu>=1.8
+numpy>=1.26
+fastapi>=0.110
+uvicorn>=0.29
+pillow>=10.0
+python-dotenv>=1.0
+python-multipart>=0.0.9
+rank-bm25>=0.2.2
+
+# --- Optional: reranking (Phase 1, item 2). Install the one you use. ---
+# cohere>=5.0                    # for RERANK_BACKEND=cohere
+# sentence-transformers>=2.2     # for RERANK_BACKEND=local (pulls torch)

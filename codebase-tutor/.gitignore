@@ -1,0 +1,15 @@
+# secrets - never commit these
+.env
+*.pem
+
+# generated output (facts, indexes, videos - all reproducible)
+out/
+*.faiss
+*.pkl
+
+# python junk
+venv/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
